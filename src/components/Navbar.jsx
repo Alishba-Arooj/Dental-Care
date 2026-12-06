@@ -1,33 +1,16 @@
 
-import { useEffect } from 'react';
-import { Collapse } from 'bootstrap';
+import { useState } from 'react';
 
 function Navbar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const navbar = document.getElementById('navbarNav');
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+  };
 
-    if (!navbar) return;
-
-    const closeNavbar = () => {
-      if (window.innerWidth < 992) {
-        const collapse = Collapse.getOrCreateInstance(navbar);
-        collapse.hide();
-      }
-    };
-
-    const navLinks = navbar.querySelectorAll('.nav-link');
-
-    navLinks.forEach((link) => {
-      link.addEventListener('click', closeNavbar);
-    });
-
-    return () => {
-      navLinks.forEach((link) => {
-        link.removeEventListener('click', closeNavbar);
-      });
-    };
-  }, []);
+  const toggleMenu = () => {
+    setIsMenuOpen((previousState) => !previousState);
+  };
 
   return (
     <nav
@@ -39,6 +22,7 @@ function Navbar() {
         <a
           className="navbar-brand d-flex align-items-center fw-bold text-primary"
           href="#hero"
+          onClick={closeMenu}
         >
           <i className="bi bi-heart-pulse-fill me-2 fs-3"></i>
           ApexCare Dental
@@ -47,44 +31,60 @@ function Navbar() {
         <button
           className="navbar-toggler"
           type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
+          onClick={toggleMenu}
           aria-controls="navbarNav"
-          aria-expanded="false"
+          aria-expanded={isMenuOpen}
           aria-label="Toggle navigation"
         >
           <span className="navbar-toggler-icon"></span>
         </button>
 
-        <div className="collapse navbar-collapse" id="navbarNav">
+        <div
+          className={`collapse navbar-collapse ${isMenuOpen ? 'show' : ''}`}
+          id="navbarNav"
+        >
           <ul className="navbar-nav ms-auto align-items-lg-center">
 
             <li className="nav-item">
-              <a className="nav-link" href="#hero">Home</a>
+              <a className="nav-link" href="#hero" onClick={closeMenu}>
+                Home
+              </a>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#services">Services</a>
+              <a className="nav-link" href="#services" onClick={closeMenu}>
+                Services
+              </a>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#about">About</a>
+              <a className="nav-link" href="#about" onClick={closeMenu}>
+                About
+              </a>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#results">Results</a>
+              <a className="nav-link" href="#results" onClick={closeMenu}>
+                Results
+              </a>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#pricing">Pricing</a>
+              <a className="nav-link" href="#pricing" onClick={closeMenu}>
+                Pricing
+              </a>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#faq">FAQ</a>
+              <a className="nav-link" href="#faq" onClick={closeMenu}>
+                FAQ
+              </a>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#contact">Contact</a>
+              <a className="nav-link" href="#contact" onClick={closeMenu}>
+                Contact
+              </a>
             </li>
 
             <li className="nav-item ms-lg-3 mt-2 mt-lg-0">
@@ -92,6 +92,7 @@ function Navbar() {
                 className="btn btn-primary rounded-pill px-4"
                 data-bs-toggle="modal"
                 data-bs-target="#appointmentModal"
+                onClick={closeMenu}
               >
                 Book Appointment
               </button>
