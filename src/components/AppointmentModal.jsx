@@ -161,7 +161,7 @@ function AppointmentModal() {
 
         try {
             const response = await fetch(
-                'http://localhost:5000/api/appointments',
+                'https://dental-care-9dtx.vercel.app/api/appointments',
                 {
                     method: 'POST',
                     headers: {

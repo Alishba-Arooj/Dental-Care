@@ -93,7 +93,7 @@ function Contact() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/contact',
+        'https://dental-care-9dtx.vercel.app/api/contact',
         {
           method: 'POST',
           headers: {

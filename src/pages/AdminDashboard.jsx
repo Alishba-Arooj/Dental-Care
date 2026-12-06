@@ -59,8 +59,8 @@ function AdminDashboard() {
 
             const [appointmentsResponse, messagesResponse] =
                 await Promise.all([
-                    fetch('http://localhost:5000/api/appointments', { headers }),
-                    fetch('http://localhost:5000/api/contact', { headers })
+                    fetch('https://dental-care-9dtx.vercel.app/api/appointments', { headers }),
+                    fetch('https://dental-care-9dtx.vercel.app/api/contact', { headers })
                 ]);
 
             if (
@@ -139,7 +139,7 @@ function AdminDashboard() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/appointments/${id}/status`,
+                `https://dental-care-9dtx.vercel.app/api/appointments/${id}/status`,
                 {
                     method: 'PATCH',
                     headers: {
@@ -200,7 +200,7 @@ function AdminDashboard() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/appointments/${id}`,
+                `https://dental-care-9dtx.vercel.app/api/appointments/${id}`,
                 {
                     method: 'DELETE',
                     headers: {
@@ -249,7 +249,7 @@ function AdminDashboard() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/contact/${id}/read-status`,
+                `https://dental-care-9dtx.vercel.app/api/contact/${id}/read-status`,
                 {
                     method: 'PATCH',
                     headers: {
@@ -319,7 +319,7 @@ function AdminDashboard() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/contact/${id}`,
+                `https://dental-care-9dtx.vercel.app/api/contact/${id}`,
                 {
                     method: 'DELETE',
                     headers: {

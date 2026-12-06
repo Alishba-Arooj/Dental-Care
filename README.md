@@ -157,7 +157,7 @@ node server.js
 Backend server:
 
 ```text
-http://localhost:5000
+https://dental-care-9dtx.vercel.app
 ```
 
 ### 8. Start the Frontend
